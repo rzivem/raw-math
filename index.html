@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111612">
+<title>Raw Math — тренажёр счёта и памяти</title>
+<style>
+:root{color-scheme:dark;--bg:#111612;--panel:#1a211c;--panel2:#202a22;--line:#354239;--text:#ecf0e9;--muted:#a3b0a5;--accent:#b8e889;--accent2:#d5f7b2;--danger:#ffac9e;--shadow:0 12px 40px #0002;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:disabled,select:disabled,input:disabled{cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{border:0}header{border-bottom:1px solid var(--line);padding:19px max(22px,env(safe-area-inset-left));background:var(--bg)}.top{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:780;letter-spacing:-.7px}.mark{width:32px;height:32px;border:1px solid #6b8f58;border-radius:9px;display:grid;place-items:center;background:#2c3d27;color:var(--accent);font-family:ui-monospace,monospace;font-size:24px;line-height:1}.total{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--muted);white-space:nowrap}.total strong{font-size:20px;color:var(--accent);font-variant-numeric:tabular-nums}.wrap{max-width:1180px;margin:auto;padding:30px 22px 48px}.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:24px}.nav button{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:9px;padding:12px 17px;font-size:14px;font-weight:650;transition:background .15s,color .15s}.nav button:hover:not(:disabled){background:var(--panel)}.nav button[aria-pressed=true]{color:var(--accent);background:#253525;border-color:#486341}.nav button:disabled:not([aria-pressed=true]){opacity:.5}.workspace{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.settings{padding:23px}h1,h2,p{margin:0}h1{font-size:19px;letter-spacing:-.3px}.settings h2{font-size:13px;color:var(--muted);font-weight:600;margin:24px 0 11px}fieldset{border:0;padding:0;margin:0;min-width:0}fieldset:disabled{opacity:.65}.segment{display:flex;border:1px solid var(--line);border-radius:9px;background:#141a15;padding:3px;gap:3px}.segment label{flex:1;position:relative;text-align:center;white-space:nowrap}.segment input{position:absolute;opacity:0;width:1px;height:1px}.segment span{display:block;color:var(--muted);padding:10px 6px;border-radius:6px;font-size:13px;font-weight:650;cursor:pointer}.segment input:checked+span{background:#30412c;color:var(--accent2)}.segment input:focus-visible+span{outline:2px solid var(--accent)}fieldset:disabled .segment span{cursor:default}.field{display:flex;flex-direction:column;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:600;color:var(--muted)}select,input[type=number]{background:#141a15;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:11px 12px;min-width:0;width:100%;font-size:15px}.hint{font-size:12px;line-height:1.55;color:var(--muted);margin:8px 0 0}.separator{border-top:1px solid var(--line);margin:24px 0 0}.main{display:grid;gap:16px;min-width:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px;min-width:0}.stat span{font-size:12px;color:var(--muted);white-space:nowrap;display:block;margin-bottom:5px}.stat strong{font-size:25px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.stat:first-child strong{color:var(--accent)}.stage{min-height:465px;display:flex;flex-direction:column;overflow:hidden}.stage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 24px;border-bottom:1px solid var(--line);min-height:63px}.stage-head h2{font-size:15px;font-weight:650;letter-spacing:-.2px}.session-meta{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.clock{color:var(--text);font-size:16px;font-weight:680}.clock.urgent{color:var(--danger)}.progress{height:3px;background:#29352b}.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .12s linear}.stage-body{flex:1;display:grid;place-items:center;text-align:center;padding:35px 24px 30px;min-width:0}.screen{width:100%;max-width:620px;display:grid;justify-items:center;gap:18px}.screen h2{font-size:clamp(23px,3vw,32px);letter-spacing:-1px;line-height:1.2}.screen p{font-size:14px;line-height:1.5;color:var(--muted);max-width:460px}.primary{background:var(--accent);color:#182014;border-radius:9px;padding:13px 23px;font-size:15px;font-weight:750;min-height:47px}.primary:hover:not(:disabled){background:var(--accent2)}.primary:disabled{opacity:.45}.secondary{background:transparent;color:var(--muted);border:1px solid var(--line);padding:11px 15px;border-radius:8px;font-size:13px;font-weight:650}.secondary:hover:not(:disabled){color:var(--text);background:var(--panel2)}.secondary:disabled{opacity:.35}.start{min-width:180px;margin-top:8px}.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:15px 23px;color:var(--muted);font-size:12px;min-height:66px}.stage-foot button{margin-left:auto}.expression{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:650;letter-spacing:-.06em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.22em;font-size:clamp(30px,5.5vw,62px);max-width:100%;line-height:1.3;overflow-wrap:anywhere;word-break:normal;font-variant-numeric:tabular-nums}.expression .operator{color:var(--accent);font-weight:400}.expression .number{overflow-wrap:anywhere;min-width:0}.memory-number{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(26px,5vw,52px);font-weight:650;letter-spacing:.015em;overflow-wrap:anywhere;word-break:break-all;font-variant-numeric:tabular-nums;max-width:100%}.memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;width:100%;max-width:610px}.memory-card{border:1px solid var(--line);border-radius:11px;padding:13px 15px;text-align:left;background:#141a15;min-width:0}.memory-card span{display:block;color:var(--accent);font-size:12px;font-weight:600;margin-bottom:7px}.memory-card b{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(16px,3vw,25px);overflow-wrap:anywhere;word-break:break-all;letter-spacing:.025em;display:block}.exposure{width:min(230px,80%);height:5px;overflow:hidden;background:#354239;border-radius:20px}.exposure span{display:block;background:var(--accent);width:100%;height:100%;transition:width .09s linear}.answer-form{display:grid;gap:10px;width:100%;max-width:440px}.answer-row{display:flex;gap:8px}.answer-row input{width:100%;min-width:0;text-align:center;border:1px solid #60795b;background:#141a15;color:var(--text);border-radius:9px;font:650 24px ui-monospace,SFMono-Regular,Consolas,monospace;padding:13px 10px;letter-spacing:.01em}.answer-row input::placeholder{font-family:system-ui,sans-serif;font-size:15px;font-weight:400;color:#8f9b90}.answer-row .primary{flex-shrink:0;padding-inline:16px}.feedback{min-height:23px;font-size:14px;font-weight:650;color:var(--muted);overflow-wrap:anywhere;max-width:100%;font-variant-numeric:tabular-nums}.feedback.good{color:var(--accent)}.feedback.bad{color:var(--danger)}.result-grid{width:100%;max-width:440px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.result-grid div{background:#141a15;border:1px solid var(--line);padding:15px 8px;border-radius:9px;min-width:0}.result-grid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.result-grid small{font-size:12px;color:var(--muted)}.result-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.hidden,[hidden]{display:none!important}.t-small{font-size:12px;color:var(--muted)}.status{color:var(--muted);font-size:13px;letter-spacing:.01em}.stage-foot .footer-tip{line-height:1.5}
+@media(max-width:800px){.workspace{grid-template-columns:240px minmax(0,1fr);gap:12px}.settings{padding:17px}.stats{gap:7px}.stat{padding:12px 10px}.stat strong{font-size:21px}.stage-head{padding-inline:16px}.stage-body{padding-inline:16px}.stage-foot{padding-inline:16px}.nav{margin-bottom:16px}}
+@media(max-width:640px){header{padding:14px 15px}.wrap{padding:17px 12px 28px}.brand{font-size:19px}.mark{width:29px;height:29px}.total{font-size:11px}.total strong{font-size:18px}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.nav button{padding:11px 5px;font-size:12px}.workspace{display:flex;flex-direction:column}.main{width:100%;order:1;gap:10px}.settings{width:100%;order:0;padding:16px}.settings h2{margin-top:15px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.field{margin:10px 0}.separator{margin-top:13px}.stage{min-height:375px}.stage-body{padding:28px 14px}.stage-foot{padding:12px 13px}.stage-foot .footer-tip{font-size:11px}.stat{padding:10px 9px}.stat span{font-size:10px}.stat strong{font-size:20px}.stage-head{padding:14px;min-height:50px}.stage-head h2{font-size:13px}.session-meta{font-size:11px;gap:8px}.clock{font-size:14px}.answer-row input{font-size:20px}.answer-row .primary{font-size:13px;padding:10px 12px}.screen{gap:15px}.expression{font-size:clamp(27px,8vw,48px)}.is-running .settings{display:none}.memory-grid{grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:7px}.memory-card{padding:10px}.nav button:disabled{opacity:.45}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark" aria-hidden="true">×</div>Raw Math</div><div class="total">Всего очков <strong id="totalPoints">0</strong></div></div></header>
+<main class="wrap">
+<nav class="nav" aria-label="Режим тренировки">
+<button type="button" data-mode="math" aria-pressed="true">Устный счёт</button>
+<button type="button" data-mode="memory" aria-pressed="false">Память</button>
+<button type="button" data-mode="indexed" aria-pressed="false">Числа по номерам</button>
+</nav>
+<div class="workspace" id="workspace">
+<aside class="panel settings"><h1>Настройки</h1>
+<fieldset id="settings">
+<div id="mathSettings">
+<h2>Действие</h2>
+<div class="segment"><label><input type="radio" name="operation" value="multiply" checked><span>× Умножение</span></label><label><input type="radio" name="operation" value="divide"><span>÷ Деление</span></label></div>
+<div class="settings-grid">
+<div class="field"><label for="digitsA" id="labelA">Цифр в первом числе</label><select id="digitsA"></select></div>
+<div class="field"><label for="digitsB" id="labelB">Цифр во втором числе</label><select id="digitsB"></select></div>
+</div>
+<p class="hint" id="divisionHint" hidden>Делимое не может быть короче делителя. Ответ всегда целый, без остатка.</p>
+</div>
+<div id="memorySettings" hidden>
+<div class="settings-grid">
+<div class="field"><label for="memoryDigits">Цифр в числе</label><select id="memoryDigits"></select></div>
+<div class="field"><label for="exposure">Время показа</label><select id="exposure"><option value="1">1 секунда</option><option value="2">2 секунды</option><option value="3">3 секунды</option><option value="5">5 секунд</option><option value="8">8 секунд</option><option value="10">10 секунд</option><option value="15">15 секунд</option><option value="20">20 секунд</option><option value="30">30 секунд</option></select></div>
+<div class="field" id="countField" hidden><label for="numberCount">Количество чисел</label><select id="numberCount"></select></div>
+</div>
+<p class="hint" id="memoryHint">Запомни число, а после его исчезновения введи его целиком.</p>
+</div>
+<div class="separator"></div>
+<h2>Формат тренировки</h2>
+<div class="segment"><label><input type="radio" name="format" value="free" checked><span>Свободно</span></label><label><input type="radio" name="format" value="timed"><span>На время</span></label></div>
+<div class="settings-grid">
+<div class="field" id="timerField" hidden><label for="timer">Длительность серии</label><select id="timer"><option value="30">30 секунд</option><option value="60">1 минута</option><option value="120">2 минуты</option><option value="180">3 минуты</option><option value="300">5 минут</option><option value="600">10 минут</option></select></div>
+<div class="field"><label for="roundLimit">Заданий в серии</label><select id="roundLimit"><option value="0">Без ограничений</option><option value="1">1 задание</option><option value="5">5 заданий</option><option value="10">10 заданий</option><option value="20">20 заданий</option><option value="50">50 заданий</option></select></div>
+</div>
+</fieldset></aside>
+<div class="main">
+<div class="stats" aria-label="Статистика текущей серии">
+<div class="stat"><span>Очки</span><strong id="score">0</strong></div>
+<div class="stat"><span>Верно</span><strong id="correct">0</strong></div>
+<div class="stat"><span>Ошибки</span><strong id="wrong">0</strong></div>
+<div class="stat"><span>Серия верных</span><strong id="streak">0</strong></div>
+</div>
+<section class="panel stage" aria-label="Тренировка">
+<div class="stage-head"><h2 id="stageTitle">Умножение</h2><div class="session-meta"><span id="roundText">Готов к началу</span><span id="clock" class="clock">—</span></div></div>
+<div class="progress" aria-hidden="true"><span id="sessionProgress"></span></div>
+<div class="stage-body" id="stageBody"></div>
+<div class="stage-foot"><span id="footerTip" class="footer-tip">1 очко за каждый правильный ответ.</span><button type="button" class="secondary" id="stop" hidden>Завершить</button></div>
+</section>
+</div>
+</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const modes={math:"Устный счёт",memory:"Память",indexed:"Числа по номерам"};
+const storageKey="raw-math-v1";
+const defaults={mode:"math",operation:"multiply",digitsA:2,digitsB:2,memoryDigits:6,indexedDigits:3,exposure:3,indexedExposure:8,numberCount:4,format:"free",timer:60,roundLimit:0,total:0};
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(storageKey)||"{}")||{}}catch{}
+const inRange=(v,min,max,d)=>Number.isInteger(Number(v))&&Number(v)>=min&&Number(v)<=max?Number(v):d;
+const allowed=(v,options,d)=>options.includes(v)?v:d;
+const settings={...defaults,...saved};
+settings.mode=allowed(settings.mode,Object.keys(modes),defaults.mode);
+settings.operation=allowed(settings.operation,["multiply","divide"],defaults.operation);
+settings.format=allowed(settings.format,["free","timed"],defaults.format);
+for(const [key,min,max] of [["digitsA",1,8],["digitsB",1,8],["memoryDigits",1,20],["indexedDigits",1,20],["numberCount",2,10],["total",0,Number.MAX_SAFE_INTEGER]])settings[key]=inRange(settings[key],min,max,defaults[key]);
+for(const [key,values] of [["exposure",[1,2,3,5,8,10,15,20,30]],["indexedExposure",[1,2,3,5,8,10,15,20,30]],["timer",[30,60,120,180,300,600]],["roundLimit",[0,1,5,10,20,50]]])settings[key]=allowed(Number(settings[key]),values,defaults[key]);
+let mode=settings.mode, session=null, tickId=null, nextId=null, phase="idle", task=null, promptIndex=0, exposureDeadline=0, stats={correct:0,wrong:0,streak:0,score:0,completed:0,bestStreak:0};
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(settings))}catch{}}
+function populate(id,min,max){for(let i=min;i<=max;i++){const o=document.createElement("option");o.value=i;o.textContent=i;$(id).append(o)}}
+populate("digitsA",1,8);populate("digitsB",1,8);populate("memoryDigits",1,20);populate("numberCount",2,10);
+function updateSettingsUI(){
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+ document.querySelector('input[name="operation"][value="'+settings.operation+'"]').checked=true;
+ document.querySelector('input[name="format"][value="'+settings.format+'"]').checked=true;
+ $("mathSettings").hidden=mode!=="math";$("memorySettings").hidden=mode==="math";$("countField").hidden=mode!=="indexed";$("timerField").hidden=settings.format!=="timed";
+ const division=settings.operation==="divide";
+ $("labelA").textContent=division?"Цифр в делимом":"Цифр в первом числе";$("labelB").textContent=division?"Цифр в делителе":"Цифр во втором числе";
+ $("divisionHint").hidden=!division;
+ for(const o of $("digitsB").options)o.disabled=division&&Number(o.value)>settings.digitsA;
+ if(division&&settings.digitsB>settings.digitsA)settings.digitsB=settings.digitsA;
+ $("digitsA").value=settings.digitsA;$("digitsB").value=settings.digitsB;
+ $("memoryDigits").value=mode==="indexed"?settings.indexedDigits:settings.memoryDigits;
+ $("exposure").value=mode==="indexed"?settings.indexedExposure:settings.exposure;
+ $("numberCount").value=settings.numberCount;$("timer").value=settings.timer;$("roundLimit").value=settings.roundLimit;
+ $("memoryHint").textContent=mode==="indexed"?"Запомни числовые пары «номер — число». После показа номера появятся в случайном порядке.":"Запомни число, а после его исчезновения введи его целиком.";
+ $("stageTitle").textContent=mode==="math"?(division?"Деление":"Умножение"):modes[mode];
+ persist();
+}
+function updateStats(){
+ for(const id of ["score","correct","wrong","streak"])$(id).textContent=stats[id].toLocaleString("ru-RU");
+ $("totalPoints").textContent=settings.total.toLocaleString("ru-RU");
+}
+const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+const range=d=>[10**(d-1),10**d-1];
+function arithmeticTask(op,da,db){
+ const [amin,amax]=range(da),[bmin,bmax]=range(db);
+ if(op==="multiply"){const a=rand(amin,amax),b=rand(bmin,bmax);return {a,b,symbol:"×",answer:(BigInt(a)*BigInt(b)).toString()}}
+ if(db>da)throw new Error("Invalid division digit counts");
+ // Every allowed divisor has at least one multiple of the requested dividend length.
+ const b=rand(bmin,Math.min(bmax,amax)),q=rand(Math.max(1,Math.ceil(amin/b)),Math.floor(amax/b));
+ return {a:b*q,b,symbol:"÷",answer:String(q)};
+}
+function digits(n){let out=String(rand(1,9));while(out.length<n)out+=rand(0,9);return out}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function createTask(s){
+ if(s.mode==="math")return arithmeticTask(s.operation,s.digitsA,s.digitsB);
+ if(s.mode==="memory")return {numbers:[digits(s.memoryDigits)],order:[0]};
+ const numbers=Array.from({length:s.numberCount},()=>digits(s.indexedDigits));
+ return {numbers,order:shuffle(numbers.map((_,i)=>i))};
+}
+function timeText(seconds){const n=Math.max(0,Math.ceil(seconds));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
+function titleSummary(){
+ let summary=mode==="math"?(settings.operation==="multiply"?"Умножение":"Деление")+" · "+settings.digitsA+" и "+settings.digitsB+" цифр":mode==="memory"?settings.memoryDigits+" цифр · показ "+settings.exposure+" с":settings.numberCount+" чисел · "+settings.indexedDigits+" цифр · показ "+settings.indexedExposure+" с";
+ return summary+" · "+(settings.format==="timed"?timeText(settings.timer)+" на серию":"без таймера")+(settings.roundLimit?" · "+settings.roundLimit+" заданий":"");
+}
+function lockSettings(on){
+ $("settings").disabled=on;document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=on);$("workspace").classList.toggle("is-running",on);$("stop").hidden=!on;
+}
+function resetStats(){stats={correct:0,wrong:0,streak:0,score:0,completed:0,bestStreak:0};updateStats()}
+function renderIdle(){
+ phase="idle";lockSettings(false);$("roundText").textContent="Готов к началу";$("clock").textContent="—";$("clock").classList.remove("urgent");$("sessionProgress").style.width="0%";
+ $("footerTip").textContent="1 очко за каждый правильный ответ.";
+ $("stageBody").innerHTML='<div class="screen"><h2>Начать тренировку</h2><p id="summary"></p><button class="primary start" type="button" id="start">Начать</button></div>';
+ $("summary").textContent=titleSummary();$("start").addEventListener("click",startSession);
+}
+function startSession(){
+ if(session)return;
+ updateSettingsUI();resetStats();
+ const started=Date.now();session={...settings,mode,started,deadline:settings.format==="timed"?started+settings.timer*1000:null};
+ lockSettings(true);nextRound();if(session){tickId=setInterval(tick,100);tick()}
+}
+function header(){
+ if(!session)return;
+ const n=stats.completed+1;
+ $("roundText").textContent="Задание "+n+(session.roundLimit?" / "+session.roundLimit:"");
+}
+function tick(){
+ if(!session)return;
+ const now=Date.now();
+ if(session.deadline&&now>=session.deadline){finish("Время вышло");return}
+ if(session.deadline){const remaining=session.deadline-now;$("clock").textContent=timeText(remaining/1000);$("clock").classList.toggle("urgent",remaining<=10000);$("sessionProgress").style.width=(remaining/(session.timer*1000)*100)+"%"}
+ else{$("clock").textContent=timeText(Math.floor((now-session.started)/1000));$("clock").classList.remove("urgent");$("sessionProgress").style.width=session.roundLimit?(stats.completed/session.roundLimit*100)+"%":"0%"}
+ if(phase==="exposure"){
+ const remaining=exposureDeadline-now;
+ if(remaining<=0){renderAnswer();return}
+ const bar=$("exposureBar");if(bar)bar.style.width=(remaining/(exposureSeconds()*1000)*100)+"%";
+ const timer=$("exposureTime");if(timer)timer.textContent=Math.ceil(remaining/1000)+" с";
+ }
+}
+function exposureSeconds(){return session.mode==="indexed"?session.indexedExposure:session.exposure}
+function nextRound(){
+ if(!session)return;
+ if(session.deadline&&Date.now()>=session.deadline){finish("Время вышло");return}
+ if(session.roundLimit&&stats.completed>=session.roundLimit){finish("Серия завершена");return}
+ task=createTask(session);promptIndex=0;header();
+ if(session.mode==="math")renderAnswer();else renderExposure();
+}
+function renderExposure(){
+ phase="exposure";exposureDeadline=Date.now()+exposureSeconds()*1000;
+ $("footerTip").textContent="Числа исчезнут автоматически.";
+ const content= session.mode==="memory"?'<div class="memory-number">'+task.numbers[0]+'</div>':'<div class="memory-grid">'+task.numbers.map((n,i)=>'<div class="memory-card"><span>№ '+(i+1)+'</span><b>'+n+'</b></div>').join("")+'</div>';
+ $("stageBody").innerHTML='<div class="screen"><div class="status">Запомни '+(session.mode==="indexed"?"числа":"число")+'</div>'+content+'<div class="exposure" aria-hidden="true"><span id="exposureBar"></span></div><div class="t-small" id="exposureTime">'+exposureSeconds()+' с</div><button class="secondary" type="button" id="hideEarly">Я запомнил</button></div>';
+ $("hideEarly").addEventListener("click",()=>{if(session&&phase==="exposure")renderAnswer()});
+}
+function expected(){return session.mode==="math"?task.answer:task.numbers[task.order[promptIndex]]}
+function questionMarkup(){
+ if(session.mode==="math")return '<div class="expression" aria-label="'+task.a+' '+(task.symbol==="×"?"умножить на":"разделить на")+' '+task.b+'"><span class="number">'+task.a+'</span><span class="operator">'+task.symbol+'</span><span class="number">'+task.b+'</span></div>';
+ if(session.mode==="memory")return '<h2>Какое число было показано?</h2><p>'+session.memoryDigits+' цифр</p>';
+ return '<div class="status">Число '+(promptIndex+1)+' из '+task.order.length+'</div><h2>Какое число было под № '+(task.order[promptIndex]+1)+'?</h2>';
+}
+function renderAnswer(){
+ if(!session)return;
+ if(session.deadline&&Date.now()>=session.deadline){finish("Время вышло");return}
+ phase="answer";
+ $("footerTip").textContent="Enter — подтвердить ответ.";
+ $("stageBody").innerHTML='<div class="screen">'+questionMarkup()+'<form class="answer-form" id="answerForm" novalidate><label class="visually-hidden" for="answer">Ответ</label><div class="answer-row"><input id="answer" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" placeholder="Твой ответ"><button type="submit" class="primary" id="submitAnswer">Ответить</button></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><button class="secondary" type="button" id="skip">Пропустить</button></form></div>';
+ $("answerForm").addEventListener("submit",e=>{e.preventDefault();submit(false)});
+ $("skip").addEventListener("click",()=>submit(true));
+ $("answer").focus({preventScroll:true});
+}
+function submit(skipped){
+ if(!session||phase!=="answer")return;
+ if(session.deadline&&Date.now()>=session.deadline){finish("Время вышло");return}
+ const input=$("answer");const value=input.value.trim();
+ if(!skipped&&!/^\d+$/.test(value)){const f=$("feedback");f.className="feedback bad";f.textContent="Введи число.";input.focus({preventScroll:true});return}
+ const answer=expected();
+ const good=!skipped&&(session.mode==="math"?value.replace(/^0+(?=\d)/,"")===answer:value===answer);
+ phase="feedback";input.readOnly=true;$("submitAnswer").disabled=true;$("skip").disabled=true;
+ if(good){stats.correct++;stats.score++;stats.streak++;stats.bestStreak=Math.max(stats.bestStreak,stats.streak);settings.total++;persist()}
+ else{stats.wrong++;stats.streak=0}
+ updateStats();const f=$("feedback");f.className="feedback "+(good?"good":"bad");f.textContent=good?"Верно! +1 очко":(skipped?"Пропущено. Ответ: ":"Неверно. Ответ: ")+answer;
+ const lastPrompt=session.mode!=="indexed"||promptIndex===task.order.length-1;
+ if(lastPrompt)stats.completed++;
+ nextId=setTimeout(()=>{if(!session)return;if(session.deadline&&Date.now()>=session.deadline){finish("Время вышло");return}if(lastPrompt)nextRound();else{promptIndex++;renderAnswer()}},good?550:1200);
+}
+function finish(reason){
+ if(!session)return;
+ const elapsed=Math.max(0,Math.min(Date.now()-session.started,session.deadline?session.deadline-session.started:Infinity));
+ clearInterval(tickId);clearTimeout(nextId);tickId=null;nextId=null;session=null;phase="finished";
+ lockSettings(false);$("roundText").textContent="Итоги";$("clock").textContent=timeText(Math.floor(elapsed/1000));$("clock").classList.remove("urgent");$("sessionProgress").style.width="0%";$("footerTip").textContent="Очки сохранены в этом браузере.";
+ const answers=stats.correct+stats.wrong;const accuracy=answers?Math.round(stats.correct/answers*100)+"%":"—";
+ $("stageBody").innerHTML='<div class="screen"><h2>'+reason+'</h2><p>Завершено заданий: '+stats.completed+' · Время: '+timeText(Math.floor(elapsed/1000))+'</p><div class="result-grid"><div><strong>'+stats.score+'</strong><small>Очки</small></div><div><strong>'+accuracy+'</strong><small>Точность</small></div><div><strong>'+stats.bestStreak+'</strong><small>Лучшая серия</small></div></div><div class="result-actions"><button class="primary" type="button" id="restart">Ещё раз</button><button class="secondary" type="button" id="toSettings">К настройкам</button></div></div>';
+ $("restart").addEventListener("click",startSession);$("toSettings").addEventListener("click",()=>{resetStats();renderIdle()});
+}
+$("stop").addEventListener("click",()=>finish("Тренировка завершена"));
+document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>{if(session)return;mode=button.dataset.mode;settings.mode=mode;resetStats();updateSettingsUI();renderIdle()}));
+$("settings").addEventListener("change",e=>{
+ if(session)return;const t=e.target;
+ if(t.name==="operation"||t.name==="format")settings[t.name]=t.value;
+ else if(t.id==="memoryDigits")settings[mode==="indexed"?"indexedDigits":"memoryDigits"]=Number(t.value);
+ else if(t.id==="exposure")settings[mode==="indexed"?"indexedExposure":"exposure"]=Number(t.value);
+ else if(["digitsA","digitsB","timer","roundLimit","numberCount"].includes(t.id))settings[t.id]=Number(t.value);
+ updateSettingsUI();resetStats();renderIdle();
+});
+updateSettingsUI();updateStats();renderIdle();
+</script>
+</body>
+</html>
